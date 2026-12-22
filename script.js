@@ -1325,7 +1325,7 @@ function applyLanguage(lang) {
 const teamMembers = [
     {
         name: "Mohammed Alpha Jalloh",
-        photo: "assets/images/mohammed-alpha-jalloh.jpg",
+        photo: "assets/images/mohammed-alpha-jalloh.jpeg",
         linkedin: "https://www.linkedin.com/in/mohamed-alpha-jalloh-58b07a282/",
         x: "",
         xHandle: "",
