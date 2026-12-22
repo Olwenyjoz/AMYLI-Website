@@ -23,7 +23,7 @@ amyli-website/
 │       ├── Global Learning Horizons Banner.png# Hero background
 │       │
 │       │   # Team member photos
-│       ├── mohammed-alpha-jalloh.jpg          # Mohammed Alpha Jalloh (CEO, Founder & Project Lead)
+│       ├── mohammed-alpha-jalloh.jpeg          # Mohammed Alpha Jalloh (CEO, Founder & Project Lead)
 │       ├── deborah-n-manga.jpg                # Deborah N. Manga (Project Coordinator)
 │       ├── jibrin-muhammad-usman.jpeg         # Jibrin Muhammad Usman (Project Coordinator)
 │       ├── ede-maduabuchi-daniel.jpeg         # Ede Maduabuchi Daniel (Advisor)
