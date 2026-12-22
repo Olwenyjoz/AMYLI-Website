@@ -5,29 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#08264f">
     <meta name="description" content="AMYLI empowers students, young professionals, aspiring researchers and emerging leaders through academic mentorship, education, research, leadership and community engagement.">
-    <title>AMYLI | Empower. Adapt. Lead. Succeed.</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://api.emailjs.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>AMYLI | Educate. Grow. Connect.</title>
 
     <link rel="icon" type="image/png" href="assets/images/logo-removebg.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
 
 <a class="skip-link" href="#main" data-i18n="skip_link">Skip to content</a>
 
-<!-- Announcement -->
 <div class="announcement">
-    <p data-i18n="announcement_text">Empower. Adapt. Lead. Succeed.</p>
+    <p data-i18n="announcement_text">Educate. Grow. Connect.</p>
     <a href="#contact" data-i18n="announcement_link">Be part of the journey ↗</a>
 </div>
 
-<!-- Header and navigation -->
 <header class="site-header" id="top">
     <div class="container nav-wrap">
-
         <a class="brand" href="index.html" aria-label="AMYLI home">
             <img src="assets/images/amyli-logo.png" alt="AMYLI logo">
             <span class="brand-text">
@@ -35,15 +36,11 @@
                 <small data-i18n="brand_subtitle">Academic Mentorship &amp; Youth Leadership Initiative</small>
             </span>
         </a>
-
-        <button class="menu-toggle" id="menuToggle" type="button"
-            aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav">
             <span></span><span></span><span></span>
         </button>
-
         <nav class="main-nav" id="mainNav" aria-label="Main navigation">
             <a href="index.html" data-i18n="nav_home">Home</a>
-
             <div class="nav-dropdown">
                 <button class="nav-drop-trigger" type="button" aria-expanded="false">
                     <span data-i18n="nav_about">About</span><span class="chevron" aria-hidden="true"></span>
@@ -56,17 +53,11 @@
                     <a href="index.html#team" data-i18n="nav_about_team">Our team</a>
                 </div>
             </div>
-
-            <!-- Removed Dropdown for Programmes -->
             <a href="programs.html" data-i18n="nav_programmes">Programmes</a>
-
-            <!-- Removed Dropdown for Explore -->
             <a href="explore.html" data-i18n="nav_explore">Explore</a>
-
             <a href="index.html#get-involved" data-i18n="nav_get_involved">Get involved</a>
             <a href="index.html#contact" data-i18n="nav_contact">Contact</a>
         </nav>
-
         <div class="nav-tools">
             <div class="language-switch" aria-label="Select language">
                 <button type="button" class="language-button active" data-language="en" aria-pressed="true">ENG</button>
@@ -75,87 +66,74 @@
                 <button type="button" class="language-button" data-language="es" aria-pressed="false">ESP</button>
                 <button type="button" class="language-button" data-language="ar" aria-pressed="false">ARA</button>
             </div>
-            <button class="theme-toggle" id="themeToggle" type="button"
-                aria-label="Switch to dark mode" aria-pressed="false">☾</button>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">☾</button>
         </div>
     </div>
 </header>
 
 <main id="main">
 
-    <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="container hero-grid">
             <div class="hero-copy">
-                <span class="eyebrow" data-i18n="hero_eyebrow">Academic mentorship and youth leadership</span>
+                <span class="eyebrow eyebrow-badge" data-i18n="hero_eyebrow">Academic mentorship and youth leadership</span>
                 <h1 data-i18n="hero_title">Empower minds.<br><em>Shape futures.</em></h1>
-                <p data-i18n="hero_desc">
-                    Building a generation of knowledgeable, confident and socially responsible young leaders.
-                </p>
+                <p data-i18n="hero_desc">Building a generation of knowledgeable, confident and socially responsible young leaders.</p>
                 <div class="hero-actions">
                     <a href="#about" class="button" data-i18n="hero_btn_discover">Discover AMYLI ↗</a>
                     <a href="programs.html" class="text-link" data-i18n="hero_btn_programmes">Explore our programmes</a>
                 </div>
             </div>
-
             <div class="hero-visual">
                 <div class="hero-image-twisted">
-                    <img class="hero-image"
-                        src="assets/images/who-we-are.jpg"
-                        alt="Young people learning and collaborating">
+                    <img class="hero-image" src="assets/images/who-we-are.jpg" alt="Young people learning and collaborating">
                 </div>
                 <div class="hero-image-label">
                     <span class="label-dot"></span>
-                    <span data-i18n="hero_label">Learning. Leadership. Opportunity.</span>
+                    <span data-i18n="hero_label">Educate. Grow. Connect.</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- About AMYLI -->
     <section class="section about-section" id="about">
         <div class="container about-grid">
             <div class="about-logo">
                 <img src="assets/images/who-we-are.jpg" alt="AMYLI organisation logo">
-                <span data-i18n="about_logo_text">Empower. Adapt. Lead. Succeed.</span>
+                <span data-i18n="about_logo_text">Educate. Grow. Connect.</span>
             </div>
-
             <div class="about-content">
                 <span class="section-kicker" data-i18n="about_kicker">WHO WE ARE</span>
                 <h2 data-i18n="about_title">Building knowledgeable, confident and <em>responsible leaders.</em></h2>
-                <p data-i18n="about_p1">
-                    AMYLI (Academic Mentorship &amp; Youth Leadership Initiative) is a youth-focused, non-profit and non-political initiative dedicated to empowering students, young professionals, aspiring researchers, and emerging leaders through academic mentorship, education, personal development, research support, leadership training, and community engagement.
-                </p>
-                <p data-i18n="about_p2">
-                    We believe that every young person deserves access to guidance, opportunities, knowledge, and supportive networks that enable them to realise their potential. Through mentorship, educational programmes, webinars, workshops, research activities, and collaborative partnerships, AMYLI helps young people navigate academic life, develop practical skills, build meaningful connections, and prepare for successful professional and personal futures.
-                </p>
+                <p data-i18n="about_p1">AMYLI (Academic Mentorship &amp; Youth Leadership Initiative) is a youth-focused, non-profit and non-political initiative dedicated to empowering students, young professionals, aspiring researchers, and emerging leaders through academic mentorship, education, personal development, research support, leadership training, and community engagement.</p>
+                <p data-i18n="about_p2">We believe that every young person deserves access to guidance, opportunities, knowledge, and supportive networks that enable them to realise their potential. Through mentorship, educational programmes, webinars, workshops, research activities, and collaborative partnerships, AMYLI helps young people navigate academic life, develop practical skills, build meaningful connections, and prepare for successful professional and personal futures.</p>
+
+                <div class="about-history">
+                    <h3 data-i18n="about_history_title">Our story</h3>
+                    <p data-i18n="about_history_intro">AMYLI was founded by <strong>Mohammed Alpha Jalloh</strong>, who was inspired by his own experience as a young student navigating the challenges of academic life and professional development.</p>
+                    <p data-i18n="about_history_vision">What began as a personal vision has grown into a collaborative initiative bringing together students, educators, researchers, and professionals from diverse backgrounds.</p>
+                </div>
+
                 <a href="#mission" class="underlined-link" data-i18n="about_link">Discover our mission ↗</a>
             </div>
         </div>
     </section>
 
-    <!-- Mission and vision -->
     <section class="mission-section" id="mission">
         <div class="container mission-grid">
             <article class="mission-card">
                 <span class="section-kicker" data-i18n="mission_kicker">OUR MISSION</span>
                 <h2 data-i18n="mission_title">Empowering people through learning.</h2>
-                <p data-i18n="mission_desc">
-                    To empower students and young professionals through accessible academic mentorship, education, research development, leadership training, and community engagement, enabling them to reach their full potential and contribute meaningfully to society.
-                </p>
+                <p data-i18n="mission_desc">To empower students and young professionals through accessible academic mentorship, education, research development, leadership training, and community engagement.</p>
             </article>
-
             <article class="mission-card vision-card">
                 <span class="section-kicker" data-i18n="vision_kicker">OUR VISION</span>
                 <h2 data-i18n="vision_title">A generation ready to lead.</h2>
-                <p data-i18n="vision_desc">
-                    To build a generation of academically strong, socially responsible, internationally minded, and confident young professionals capable of contributing positively to their communities and countries.
-                </p>
+                <p data-i18n="vision_desc">To build a generation of academically strong, socially responsible, internationally minded, and confident young professionals.</p>
             </article>
         </div>
     </section>
 
-    <!-- Core values -->
     <section class="section values-section" id="values">
         <div class="container">
             <div class="section-heading">
@@ -163,62 +141,23 @@
                     <span class="section-kicker" data-i18n="values_kicker">WHAT GUIDES US</span>
                     <h2 data-i18n="values_title">Our core <em>values.</em></h2>
                 </div>
-                <p data-i18n="values_desc">
-                    Our values shape how we learn, work together, serve communities and support the next generation.
-                </p>
+                <p data-i18n="values_desc">Our values shape how we learn, work together, serve communities and support the next generation.</p>
             </div>
-
             <div class="values-grid">
-                <article class="value-card">
-                    <span class="value-number">01</span>
-                    <h3 data-i18n="value_1_title">Academic excellence</h3>
-                    <p data-i18n="value_1_desc">Encouraging lifelong learning, intellectual curiosity, critical thinking, and the pursuit of knowledge.</p>
-                </article>
-                <article class="value-card">
-                    <span class="value-number">02</span>
-                    <h3 data-i18n="value_2_title">Mentorship and mutual support</h3>
-                    <p data-i18n="value_2_desc">Connecting individuals through meaningful relationships that promote guidance, encouragement, knowledge-sharing, and personal growth.</p>
-                </article>
-                <article class="value-card">
-                    <span class="value-number">03</span>
-                    <h3 data-i18n="value_3_title">Youth empowerment</h3>
-                    <p data-i18n="value_3_desc">Equipping young people with the confidence, skills, and opportunities to take initiative and become active contributors to society.</p>
-                </article>
-                <article class="value-card">
-                    <span class="value-number">04</span>
-                    <h3 data-i18n="value_4_title">Inclusion and equal opportunity</h3>
-                    <p data-i18n="value_4_desc">Promoting a welcoming environment where young people from different educational, cultural, linguistic, and socioeconomic backgrounds can participate and develop.</p>
-                </article>
-                <article class="value-card">
-                    <span class="value-number">05</span>
-                    <h3 data-i18n="value_5_title">Leadership and responsibility</h3>
-                    <p data-i18n="value_5_desc">Encouraging ethical decision-making, accountability, initiative, and service-oriented leadership.</p>
-                </article>
-                <article class="value-card">
-                    <span class="value-number">06</span>
-                    <h3 data-i18n="value_6_title">Research and innovation</h3>
-                    <p data-i18n="value_6_desc">Supporting scientific curiosity, evidence-based thinking, research skills, and the development of innovative solutions to social challenges.</p>
-                </article>
-                <article class="value-card">
-                    <span class="value-number">07</span>
-                    <h3 data-i18n="value_7_title">Volunteerism and community service</h3>
-                    <p data-i18n="value_7_desc">Inspiring young people to use their time, knowledge, and skills to support others and improve their communities.</p>
-                </article>
-                <article class="value-card">
-                    <span class="value-number">08</span>
-                    <h3 data-i18n="value_8_title">Integrity and respect</h3>
-                    <p data-i18n="value_8_desc">Upholding professional ethics, respect, and intercultural understanding.</p>
-                </article>
-                <article class="value-card">
-                    <span class="value-number">09</span>
-                    <h3 data-i18n="value_9_title">Partnership and international cooperation</h3>
-                    <p data-i18n="value_9_desc">Building constructive relationships among universities, educational institutions, professional communities, civil society, and youth organisations.</p>
-                </article>
+                <article class="value-card"><span class="value-number">01</span><h3 data-i18n="value_1_title">Academic excellence</h3><p data-i18n="value_1_desc">Promoting continuous learning, intellectual growth, knowledge development, and the pursuit of high academic and professional standards.</p></article>
+                <article class="value-card"><span class="value-number">02</span><h3 data-i18n="value_2_title">Mentorship and mutual support</h3><p data-i18n="value_2_desc">Encouraging knowledge-sharing, guidance, peer learning, and meaningful relationships that support personal, academic, and professional development.</p></article>
+                <article class="value-card"><span class="value-number">03</span><h3 data-i18n="value_3_title">Youth empowerment</h3><p data-i18n="value_3_desc">Equipping young people with the knowledge, skills, confidence, and opportunities to become independent, capable, and impactful individuals.</p></article>
+                <article class="value-card"><span class="value-number">04</span><h3 data-i18n="value_4_title">Inclusion and equal opportunity</h3><p data-i18n="value_4_desc">Creating an inclusive environment where everyone, regardless of background, nationality, gender, or socioeconomic status, has equal access to opportunities and participation.</p></article>
+                <article class="value-card"><span class="value-number">05</span><h3 data-i18n="value_5_title">Leadership and responsibility</h3><p data-i18n="value_5_desc">Developing ethical, visionary, and accountable leaders who take initiative, make informed decisions, and contribute positively to society.</p></article>
+                <article class="value-card"><span class="value-number">06</span><h3 data-i18n="value_6_title">Research and innovation</h3><p data-i18n="value_6_desc">Encouraging scientific inquiry, critical thinking, creativity, evidence-based solutions, and innovative approaches to addressing societal challenges.</p></article>
+                <article class="value-card"><span class="value-number">07</span><h3 data-i18n="value_7_title">Volunteerism and community service</h3><p data-i18n="value_7_desc">Promoting a culture of selfless service, civic engagement, compassion, and active participation in community development.</p></article>
+                <article class="value-card"><span class="value-number">08</span><h3 data-i18n="value_8_title">Integrity and respect</h3><p data-i18n="value_8_desc">Upholding honesty, transparency, accountability, dignity, and mutual respect in all relationships and activities.</p></article>
+                <article class="value-card"><span class="value-number">09</span><h3 data-i18n="value_9_title">Professional ethics and intercultural understanding</h3><p data-i18n="value_9_desc">Promoting professional conduct, ethical standards, cultural awareness, mutual understanding, and respect for diversity across communities.</p></article>
+                <article class="value-card"><span class="value-number">10</span><h3 data-i18n="value_10_title">Partnership and international cooperation</h3><p data-i18n="value_10_desc">Building sustainable partnerships and cross-cultural networks that encourage collaboration, exchange of knowledge, shared opportunities, and international development.</p></article>
             </div>
         </div>
     </section>
 
-    <!-- Programmes (Teaser) -->
     <section class="section programs-section" id="programs">
         <div class="container">
             <div class="section-heading">
@@ -226,30 +165,12 @@
                     <span class="section-kicker" data-i18n="programs_kicker">OUR PROGRAMMES</span>
                     <h2 data-i18n="programs_title">Turning potential into <em>progress.</em></h2>
                 </div>
-                <p data-i18n="programs_desc">
-                    We connect young people with knowledge, guidance, skills and supportive networks to encourage academic, professional and personal development.
-                </p>
+                <p data-i18n="programs_desc">We connect young people with knowledge, guidance, skills and supportive networks.</p>
             </div>
-
             <div class="program-grid">
-                <article class="program-card">
-                    <div class="program-icon" aria-hidden="true">✦</div>
-                    <h3 data-i18n="prog_1_title">Academic mentorship</h3>
-                    <p class="program-summary" data-i18n="prog_1_summary">Connecting students with experienced mentors for academic guidance.</p>
-                    <a href="programs.html" class="card-link" data-i18n="read_more">Read more ↗</a>
-                </article>
-                <article class="program-card">
-                    <div class="program-icon" aria-hidden="true">◎</div>
-                    <h3 data-i18n="prog_2_title">Student adaptation</h3>
-                    <p class="program-summary" data-i18n="prog_2_summary">Helping students navigate university life and new environments.</p>
-                    <a href="programs.html" class="card-link" data-i18n="read_more">Read more ↗</a>
-                </article>
-                <article class="program-card">
-                    <div class="program-icon" aria-hidden="true">♡</div>
-                    <h3 data-i18n="prog_3_title">Health & wellbeing</h3>
-                    <p class="program-summary" data-i18n="prog_3_summary">Promoting mental well-being, stress management, and healthy habits.</p>
-                    <a href="programs.html" class="card-link" data-i18n="read_more">Read more ↗</a>
-                </article>
+                <article class="program-card"><div class="program-icon" aria-hidden="true">✦</div><h3 data-i18n="prog_1_title">Academic mentorship</h3><p class="program-summary" data-i18n="prog_1_summary">Connecting students with experienced mentors for academic guidance.</p><a href="programs.html" class="card-link" data-i18n="read_more">Read more ↗</a></article>
+                <article class="program-card"><div class="program-icon" aria-hidden="true">◎</div><h3 data-i18n="prog_2_title">Student adaptation</h3><p class="program-summary" data-i18n="prog_2_summary">Helping students navigate university life and new environments.</p><a href="programs.html" class="card-link" data-i18n="read_more">Read more ↗</a></article>
+                <article class="program-card"><div class="program-icon" aria-hidden="true">♡</div><h3 data-i18n="prog_3_title">Health &amp; wellbeing</h3><p class="program-summary" data-i18n="prog_3_summary">Promoting mental well-being, stress management, and healthy habits.</p><a href="programs.html" class="card-link" data-i18n="read_more">Read more ↗</a></article>
             </div>
             <div style="text-align: center; margin-top: 30px;">
                 <a href="programs.html" class="button" data-i18n="view_all_programs">View All Programmes</a>
@@ -257,7 +178,6 @@
         </div>
     </section>
 
-    <!-- Development Journey -->
     <section class="section journey-section" id="journey">
         <div class="container">
             <div class="section-heading">
@@ -265,111 +185,37 @@
                     <span class="section-kicker" data-i18n="journey_kicker">THE AMYLI DEVELOPMENT JOURNEY</span>
                     <h2 data-i18n="journey_title">From learning to <em>leadership.</em></h2>
                 </div>
-                <p data-i18n="journey_desc">
-                    Our approach to youth development is guided by six interconnected stages.
-                </p>
+                <p data-i18n="journey_desc">Our approach to youth development is guided by six interconnected stages.</p>
             </div>
-
             <div class="journey-grid">
-                <article class="journey-card">
-                    <span>01</span>
-                    <h3 data-i18n="journey_1_title">Adapt</h3>
-                    <p data-i18n="journey_1_desc">Understand new environments, navigate challenges, and develop the confidence to participate in academic and social communities.</p>
-                </article>
-                <article class="journey-card">
-                    <span>02</span>
-                    <h3 data-i18n="journey_2_title">Learn</h3>
-                    <p data-i18n="journey_2_desc">Acquire knowledge, strengthen academic skills, and embrace continuous personal and professional development.</p>
-                </article>
-                <article class="journey-card">
-                    <span>03</span>
-                    <h3 data-i18n="journey_3_title">Connect</h3>
-                    <p data-i18n="journey_3_desc">Build meaningful relationships with mentors, peers, educators, researchers, and professional networks.</p>
-                </article>
-                <article class="journey-card">
-                    <span>04</span>
-                    <h3 data-i18n="journey_4_title">Lead</h3>
-                    <p data-i18n="journey_4_desc">Develop initiative, communication, teamwork, decision-making, and responsible leadership.</p>
-                </article>
-                <article class="journey-card">
-                    <span>05</span>
-                    <h3 data-i18n="journey_5_title">Serve</h3>
-                    <p data-i18n="journey_5_desc">Apply knowledge and skills through volunteering, community engagement, and activities that benefit others.</p>
-                </article>
-                <article class="journey-card">
-                    <span>06</span>
-                    <h3 data-i18n="journey_6_title">Mentor</h3>
-                    <p data-i18n="journey_6_desc">Share experience, support others, and contribute to a sustainable culture of guidance, learning, and mutual growth.</p>
-                </article>
+                <article class="journey-card"><span>01</span><h3 data-i18n="journey_1_title">Adapt</h3><p data-i18n="journey_1_desc">Understand new environments, navigate challenges, and develop the confidence to participate in academic and social communities.</p></article>
+                <article class="journey-card"><span>02</span><h3 data-i18n="journey_2_title">Learn</h3><p data-i18n="journey_2_desc">Acquire knowledge, strengthen academic skills, and embrace continuous personal and professional development.</p></article>
+                <article class="journey-card"><span>03</span><h3 data-i18n="journey_3_title">Connect</h3><p data-i18n="journey_3_desc">Build meaningful relationships with mentors, peers, educators, researchers, and professional networks.</p></article>
+                <article class="journey-card"><span>04</span><h3 data-i18n="journey_4_title">Lead</h3><p data-i18n="journey_4_desc">Develop initiative, communication, teamwork, decision-making, and responsible leadership.</p></article>
+                <article class="journey-card"><span>05</span><h3 data-i18n="journey_5_title">Serve</h3><p data-i18n="journey_5_desc">Apply knowledge and skills through volunteering, community engagement, and activities that benefit others.</p></article>
+                <article class="journey-card"><span>06</span><h3 data-i18n="journey_6_title">Mentor</h3><p data-i18n="journey_6_desc">Share experience, support others, and contribute to a sustainable culture of guidance, learning, and mutual growth.</p></article>
             </div>
         </div>
     </section>
 
-    <!-- SDG Section -->
     <section class="contribution-section" id="impact">
         <div class="container">
             <div class="contribution-heading">
                 <span class="section-kicker light-kicker" data-i18n="sdg_kicker">OUR AREAS OF CONTRIBUTION</span>
                 <h2 data-i18n="sdg_title">Learning today.<br><em>Contributing tomorrow.</em></h2>
-                <p data-i18n="sdg_desc">
-                    AMYLI's activities align with several United Nations Global Goals.
-                </p>
+                <p data-i18n="sdg_desc">AMYLI's activities align with several United Nations Global Goals.</p>
             </div>
-
             <div class="sdg-grid">
-                <article class="sdg-card sdg-4">
-                    <div class="sdg-symbol" aria-hidden="true">✎</div>
-                    <div class="sdg-content">
-                        <span class="sdg-number">Global Goal 04</span>
-                        <h3 data-i18n="sdg_4_title">Quality education</h3>
-                        <p data-i18n="sdg_4_desc">Supporting inclusive learning, academic development, mentorship, and lifelong learning opportunities.</p>
-                    </div>
-                </article>
-                <article class="sdg-card sdg-8">
-                    <div class="sdg-symbol" aria-hidden="true">↗</div>
-                    <div class="sdg-content">
-                        <span class="sdg-number">Global Goal 08</span>
-                        <h3 data-i18n="sdg_8_title">Decent work and economic growth</h3>
-                        <p data-i18n="sdg_8_desc">Strengthening employability, career readiness, professional skills, and youth leadership.</p>
-                    </div>
-                </article>
-                <article class="sdg-card sdg-10">
-                    <div class="sdg-symbol" aria-hidden="true">⇄</div>
-                    <div class="sdg-content">
-                        <span class="sdg-number">Global Goal 10</span>
-                        <h3 data-i18n="sdg_10_title">Reduced inequalities</h3>
-                        <p data-i18n="sdg_10_desc">Promoting inclusive access to mentorship, educational resources, and personal development opportunities.</p>
-                    </div>
-                </article>
-                <article class="sdg-card sdg-16">
-                    <div class="sdg-symbol" aria-hidden="true">◇</div>
-                    <div class="sdg-content">
-                        <span class="sdg-number">Global Goal 16</span>
-                        <h3 data-i18n="sdg_16_title">Peace, justice and strong institutions</h3>
-                        <p data-i18n="sdg_16_desc">Encouraging responsible leadership, accountability, ethical conduct, and constructive civic participation.</p>
-                    </div>
-                </article>
-                <article class="sdg-card sdg-17">
-                    <div class="sdg-symbol" aria-hidden="true">∞</div>
-                    <div class="sdg-content">
-                        <span class="sdg-number">Global Goal 17</span>
-                        <h3 data-i18n="sdg_17_title">Partnerships for the goals</h3>
-                        <p data-i18n="sdg_17_desc">Developing cooperation among educational institutions, civil society, professional communities, and youth organisations.</p>
-                    </div>
-                </article>
-                <article class="sdg-card sdg-3">
-                    <div class="sdg-symbol" aria-hidden="true">♡</div>
-                    <div class="sdg-content">
-                        <span class="sdg-number">Global Goal 03</span>
-                        <h3 data-i18n="sdg_3_title">Good health and well-being</h3>
-                        <p data-i18n="sdg_3_desc">Promoting health awareness, mental well-being, stress management, and healthy lifestyles.</p>
-                    </div>
-                </article>
+                <article class="sdg-card sdg-4"><div class="sdg-symbol" aria-hidden="true">✎</div><div class="sdg-content"><span class="sdg-number" data-i18n="sdg_num_4">Global Goal 04</span><h3 data-i18n="sdg_4_title">Quality education</h3><p data-i18n="sdg_4_desc">Supporting inclusive learning, academic development, mentorship, and lifelong learning opportunities.</p></div></article>
+                <article class="sdg-card sdg-8"><div class="sdg-symbol" aria-hidden="true">↗</div><div class="sdg-content"><span class="sdg-number" data-i18n="sdg_num_8">Global Goal 08</span><h3 data-i18n="sdg_8_title">Decent work and economic growth</h3><p data-i18n="sdg_8_desc">Strengthening employability, career readiness, professional skills, and youth leadership.</p></div></article>
+                <article class="sdg-card sdg-10"><div class="sdg-symbol" aria-hidden="true">⇄</div><div class="sdg-content"><span class="sdg-number" data-i18n="sdg_num_10">Global Goal 10</span><h3 data-i18n="sdg_10_title">Reduced inequalities</h3><p data-i18n="sdg_10_desc">Promoting inclusive access to mentorship, educational resources, and personal development opportunities.</p></div></article>
+                <article class="sdg-card sdg-16"><div class="sdg-symbol" aria-hidden="true">◇</div><div class="sdg-content"><span class="sdg-number" data-i18n="sdg_num_16">Global Goal 16</span><h3 data-i18n="sdg_16_title">Peace, justice and strong institutions</h3><p data-i18n="sdg_16_desc">Encouraging responsible leadership, accountability, ethical conduct, and constructive civic participation.</p></div></article>
+                <article class="sdg-card sdg-17"><div class="sdg-symbol" aria-hidden="true">∞</div><div class="sdg-content"><span class="sdg-number" data-i18n="sdg_num_17">Global Goal 17</span><h3 data-i18n="sdg_17_title">Partnerships for the goals</h3><p data-i18n="sdg_17_desc">Developing cooperation among educational institutions, civil society, professional communities, and youth organisations.</p></div></article>
+                <article class="sdg-card sdg-3"><div class="sdg-symbol" aria-hidden="true">♡</div><div class="sdg-content"><span class="sdg-number" data-i18n="sdg_num_3">Global Goal 03</span><h3 data-i18n="sdg_3_title">Good health and well-being</h3><p data-i18n="sdg_3_desc">Promoting health awareness, mental well-being, stress management, and healthy lifestyles.</p></div></article>
             </div>
         </div>
     </section>
 
-    <!-- Team -->
     <section class="section team-section" id="team">
         <div class="container">
             <div class="section-heading">
@@ -377,11 +223,8 @@
                     <span class="section-kicker" data-i18n="team_kicker">THE PEOPLE BEHIND THE MISSION</span>
                     <h2 data-i18n="team_title">People make the <em>mission.</em></h2>
                 </div>
-                <p data-i18n="team_desc">
-                    Meet the people who help advance AMYLI's work.
-                </p>
+                <p data-i18n="team_desc">Meet the people who help advance AMYLI's work.</p>
             </div>
-
             <div class="team-carousel-wrapper">
                 <button class="team-nav-btn team-nav-prev" id="teamPrevBtn" aria-label="Scroll left">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -395,70 +238,6 @@
         </div>
     </section>
 
-    <!-- Partners & Sponsors -->
-    <section class="section partners-section" id="partners">
-        <div class="container">
-            <div class="section-heading">
-                <div>
-                    <span class="section-kicker" data-i18n="partners_kicker">WORKING TOGETHER</span>
-                    <h2 data-i18n="partners_title">Our Partners & <em>Sponsors.</em></h2>
-                </div>
-                <p data-i18n="partners_desc">
-                    We collaborate with organizations that share our vision for youth empowerment and education.
-                </p>
-            </div>
-        </div>
-        
-        <!-- Scrolling Marquee -->
-        <div class="partner-marquee">
-            <div class="partner-track">
-                <!-- Duplicate items for seamless loop -->
-                <div class="partner-item">
-                    <img src="https://placehold.co/150x60/eeeeee/08264f?text=Partner+Logo" alt="Partner Logo 1">
-                    <span>University Partner</span>
-                </div>
-                <div class="partner-item">
-                    <img src="https://placehold.co/150x60/eeeeee/08264f?text=Sponsor+Logo" alt="Sponsor Logo 1">
-                    <span>Tech Sponsor</span>
-                </div>
-                <div class="partner-item">
-                    <img src="https://placehold.co/150x60/eeeeee/08264f?text=NGO+Logo" alt="NGO Logo">
-                    <span>NGO Alliance</span>
-                </div>
-                <div class="partner-item">
-                    <img src="https://placehold.co/150x60/eeeeee/08264f?text=Foundation+Logo" alt="Foundation Logo">
-                    <span>Global Foundation</span>
-                </div>
-                <div class="partner-item">
-                    <img src="https://placehold.co/150x60/eeeeee/08264f?text=Research+Logo" alt="Research Institute Logo">
-                    <span>Research Institute</span>
-                </div>
-                <!-- Duplicates for seamless scrolling -->
-                <div class="partner-item">
-                    <img src="https://placehold.co/150x60/eeeeee/08264f?text=Partner+Logo" alt="Partner Logo 1">
-                    <span>University Partner</span>
-                </div>
-                <div class="partner-item">
-                    <img src="https://placehold.co/150x60/eeeeee/08264f?text=Sponsor+Logo" alt="Sponsor Logo 1">
-                    <span>Tech Sponsor</span>
-                </div>
-                <div class="partner-item">
-                    <img src="https://placehold.co/150x60/eeeeee/08264f?text=NGO+Logo" alt="NGO Logo">
-                    <span>NGO Alliance</span>
-                </div>
-                <div class="partner-item">
-                    <img src="https://placehold.co/150x60/eeeeee/08264f?text=Foundation+Logo" alt="Foundation Logo">
-                    <span>Global Foundation</span>
-                </div>
-                <div class="partner-item">
-                    <img src="https://placehold.co/150x60/eeeeee/08264f?text=Research+Logo" alt="Research Institute Logo">
-                    <span>Research Institute</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- GET INVOLVED SECTION -->
     <section class="section get-involved-section" id="get-involved">
         <div class="container">
             <div class="section-heading">
@@ -468,37 +247,53 @@
                 </div>
                 <p data-i18n="involved_desc">Whether you want to learn, lead, or give back, you can make a difference with AMYLI.</p>
             </div>
-
             <div class="involved-grid">
                 <article class="involved-card">
-                    <h3 data-i18n="involved_volunteer_title">Volunteer & Mentor</h3>
-                    <p data-i18n="involved_volunteer_desc">Share your expertise, guide a student, or help us organize events. We are always looking for dedicated mentors and volunteers.</p>
-                    <button type="button" class="button button-light involved-cta" data-subject="Volunteering" data-i18n="involved_volunteer_btn">Volunteer with us</button>
+                    <h3 data-i18n="involved_volunteer_title">Volunteer &amp; Mentor</h3>
+                    <p data-i18n="involved_volunteer_desc">Share your expertise, guide a student, or help us organize events.</p>
+                    <button type="button" class="button button-light involved-cta"
+                        data-form-url="https://forms.gle/YOUR_GOOGLE_FORM_ID"
+                        data-subject="Volunteering"
+                        data-i18n="involved_volunteer_btn">Volunteer with us</button>
                 </article>
                 <article class="involved-card">
                     <h3 data-i18n="involved_partner_title">Partner with us</h3>
-                    <p data-i18n="involved_partner_desc">We collaborate with universities, civil society, and professional organizations to expand our impact.</p>
+                    <p data-i18n="involved_partner_desc">We collaborate with universities, civil society, and professional organizations.</p>
                     <button type="button" class="button button-light involved-cta" data-subject="Partnership" data-i18n="involved_partner_btn">Explore Partnerships</button>
                 </article>
                 <article class="involved-card">
                     <h3 data-i18n="involved_donate_title">Support our work</h3>
-                    <p data-i18n="involved_donate_desc">Your financial contribution helps us keep our educational programmes accessible to everyone, regardless of background.</p>
+                    <p data-i18n="involved_donate_desc">Your financial contribution helps us keep our educational programmes accessible.</p>
                     <button type="button" class="button button-light involved-cta" data-subject="Donation" data-i18n="involved_donate_btn">Donate or Support</button>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- Contact -->
+    <section class="section faq-section" id="faq">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker" data-i18n="faq_kicker">FREQUENTLY ASKED QUESTIONS</span>
+                    <h2 data-i18n="faq_title">Your questions, <em>answered.</em></h2>
+                </div>
+                <p data-i18n="faq_desc">Find answers to the most common questions about AMYLI.</p>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item"><summary data-i18n="faq_q1">Who can become a member of AMYLI?</summary><p data-i18n="faq_a1">AMYLI welcomes young people interested in academic development, mentorship, leadership, research, volunteering, and personal growth.</p></details>
+                <details class="faq-item"><summary data-i18n="faq_q2">Is AMYLI only for international students?</summary><p data-i18n="faq_a2">No. While international students are an important target group, AMYLI welcomes young people from all backgrounds.</p></details>
+                <details class="faq-item"><summary data-i18n="faq_q3">Is AMYLI a non-profit, non-political organisation?</summary><p data-i18n="faq_a3">Yes. AMYLI is a voluntary, non-political, non-commercial, and socially oriented initiative.</p></details>
+                <details class="faq-item"><summary data-i18n="faq_q4">How can I get involved with AMYLI?</summary><p data-i18n="faq_a4">You can get involved by volunteering, serving as a mentor, participating in our programmes, partnering with us, or supporting our work.</p></details>
+            </div>
+        </div>
+    </section>
+
     <section class="section contact-section" id="contact">
         <div class="container contact-grid">
             <div class="contact-intro">
                 <span class="section-kicker" data-i18n="contact_kicker">GET IN TOUCH</span>
                 <h2 data-i18n="contact_title">Let's start a<br><em>conversation.</em></h2>
-                <p data-i18n="contact_desc">
-                    Have a question about mentorship, research, volunteering, educational activities or a potential partnership? Contact AMYLI.
-                </p>
-
+                <p data-i18n="contact_desc">Have a question about mentorship, research, volunteering, educational activities or a potential partnership? Contact AMYLI.</p>
                 <div class="contact-details">
                     <div class="contact-detail">
                         <span class="contact-icon" aria-hidden="true">✉</span>
@@ -515,7 +310,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="contact-social">
                     <h3 data-i18n="contact_social_title">Follow AMYLI</h3>
                     <div class="social-links">
@@ -526,42 +320,41 @@
                     </div>
                 </div>
             </div>
-
-            <form class="contact-form" id="contactForm">
+            <form class="contact-form" id="contactForm" novalidate>
                 <h3 data-i18n="form_title">Send us a message</h3>
-                <p data-i18n="form_desc">Complete the form to prepare an email in your email application.</p>
-
+                <p data-i18n="form_desc">Complete the form below to send your message directly to AMYLI.</p>
                 <div class="form-row">
                     <div class="form-group">
                         <label for="fullName" data-i18n="form_name">Your name</label>
-                        <input id="fullName" name="fullName" type="text" placeholder="Enter your name" required>
+                        <input id="fullName" name="fullName" type="text" data-i18n-placeholder="form_placeholder_name" placeholder="Enter your name" maxlength="120" required>
                     </div>
                     <div class="form-group">
                         <label for="email" data-i18n="form_email">Your email</label>
-                        <input id="email" name="email" type="email" placeholder="Enter your email" required>
+                        <input id="email" name="email" type="email" data-i18n-placeholder="form_placeholder_email" placeholder="Enter your email" maxlength="254" required>
                     </div>
                 </div>
-
                 <div class="form-group">
                     <label for="topic" data-i18n="form_topic">Subject</label>
                     <select id="topic" name="topic" required>
                         <option value="" data-i18n="form_topic_placeholder">Select a topic</option>
+                        <option value="General inquiry" data-i18n="form_topic_general">General inquiry</option>
+                        <option value="Mentorship" data-i18n="form_topic_mentorship">Mentorship</option>
+                        <option value="Volunteering" data-i18n="form_topic_volunteering">Volunteering</option>
+                        <option value="Partnership" data-i18n="form_topic_partnership">Partnership</option>
+                        <option value="Donation" data-i18n="form_topic_donation">Donation</option>
                     </select>
                 </div>
-
                 <div class="form-group">
                     <label for="message" data-i18n="form_message">Message</label>
-                    <textarea id="message" name="message" rows="3" placeholder="Write your message..." required></textarea>
+                    <textarea id="message" name="message" rows="3" data-i18n-placeholder="form_placeholder_message" placeholder="Write your message..." maxlength="5000" required></textarea>
                 </div>
-
-                <button type="submit" class="button form-submit" data-i18n="form_submit">Prepare email ↗</button>
-                <p class="form-status" id="formStatus" role="status" aria-live="polite" data-i18n="form_status"></p>
+                <button type="submit" class="button form-submit" data-i18n="form_submit">Send email ↗</button>
+                <p class="form-status" id="formStatus" role="status" aria-live="polite" data-i18n="form_status">We will reply to the email address you provide.</p>
             </form>
         </div>
     </section>
 </main>
 
-<!-- Footer -->
 <footer class="site-footer">
     <div class="container footer-main">
         <div class="footer-brand">
@@ -572,7 +365,7 @@
                     <small data-i18n="brand_subtitle">Academic Mentorship &amp; Youth Leadership Initiative</small>
                 </span>
             </a>
-            <p data-i18n="footer_desc">Educate. Connect. Grow. Empowering young people to turn their potential into meaningful progress.</p>
+            <p data-i18n="footer_desc">Educate. Grow. Connect. Empowering young people to turn their potential into meaningful progress.</p>
             <a class="footer-email" href="mailto:info.amyli26@gmail.com">info.amyli26@gmail.com</a>
             <div class="social-links footer-social-links">
                 <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>

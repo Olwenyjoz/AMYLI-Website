@@ -4,16 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Programmes | AMYLI</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://api.emailjs.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="icon" type="image/png" href="assets/images/logo-removebg.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
 
-<!-- Header and navigation (Same as index) -->
 <header class="site-header" id="top">
     <div class="container nav-wrap">
         <a class="brand" href="index.html" aria-label="AMYLI home">
@@ -59,78 +62,79 @@
 </header>
 
 <main id="main">
-    <!-- Page Breadcrumb -->
     <div class="container page-nav">
         <a href="index.html" class="back-link">
             <span class="arrow">←</span> <span data-i18n="nav_home">Home</span> / <span class="current-page" data-i18n="nav_programmes">Programmes</span>
         </a>
     </div>
 
-    <!-- Page Hero -->
     <section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80');">
         <div class="container page-hero-content">
             <h1 data-i18n="programs_title">Turning potential into <em>progress.</em></h1>
-            <p data-i18n="programs_desc">We connect young people with knowledge, guidance, skills and supportive networks to encourage academic, professional and personal development.</p>
+            <p data-i18n="programs_desc">We connect young people with knowledge, guidance, skills and supportive networks.</p>
         </div>
     </section>
 
-    <!-- Detailed Programmes List -->
     <section class="section">
         <div class="container">
-            
-            <!-- Programme 1: Academic Mentorship -->
+
             <article class="content-block">
                 <div class="content-text">
                     <span class="section-kicker">01</span>
                     <h2 data-i18n="prog_1_title">Academic mentorship</h2>
                     <p data-i18n="prog_1_desc">AMYLI connects students and young professionals with experienced mentors, researchers, educators, and other suitably qualified individuals who can provide guidance based on participants' interests, goals, and development needs.</p>
-                    <p data-i18n="prog_1_extra">Our mentorship model is built on trust, consistency, and mutual respect. We carefully match mentees with mentors who can offer not only academic advice but also career guidance and personal encouragement. Through regular check-ins and structured goal-setting, we ensure that every participant feels supported in navigating their unique academic journey.</p>
+                    <p data-i18n="prog_1_extra">Our mentorship model is built on trust, consistency, and mutual respect.</p>
                 </div>
-                <div class="content-image">
-                    <!-- Updated Image: Group of students seated in a discussion -->
-                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Students seated in a group discussion with a mentor">
-                </div>
+                <div class="content-image"><img src="assets/images/academic_mentorship.avif" alt="Students seated in a group discussion with a mentor"></div>
             </article>
 
-            <!-- Programme 2: Student Adaptation -->
             <article class="content-block reverse">
-                <div class="content-image">
-                    <!-- Updated Image: Students walking/transitioning on a university campus -->
-                    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80" alt="Students walking on a university campus">
-                </div>
+                <div class="content-image"><img src="assets/images/student_adaptation.avif" alt="Students walking on a university campus"></div>
                 <div class="content-text">
                     <span class="section-kicker">02</span>
                     <h2 data-i18n="prog_2_title">Student adaptation</h2>
                     <p data-i18n="prog_2_desc">Beginning university or studying in a new country can be a significant transition. AMYLI helps students better understand academic expectations, navigate university life, build social connections, and develop the confidence to participate actively in their educational communities.</p>
-                    <p data-i18n="prog_2_extra">We provide practical support for international students and those entering higher education for the first time. This includes orientation sessions, cultural integration workshops, and peer support networks. By fostering a sense of belonging, we help students overcome initial challenges and thrive in their new environments.</p>
+                    <p data-i18n="prog_2_extra">We provide practical support for international students and those entering higher education for the first time.</p>
                 </div>
             </article>
 
-            <!-- Programme 3: Health & Wellbeing -->
             <article class="content-block">
                 <div class="content-text">
                     <span class="section-kicker">03</span>
-                    <h2 data-i18n="prog_3_title">Health & wellbeing</h2>
-                    <p data-i18n="prog_3_desc">We recognise that academic success and personal growth are closely connected to physical health, mental well-being, emotional resilience, and healthy daily habits. AMYLI promotes awareness of stress management, burnout prevention, time management, healthy lifestyles, self-confidence, and work-life balance.</p>
-                    <p data-i18n="prog_3_extra">Our wellbeing initiatives include expert-led webinars, mindfulness sessions, and resources on managing academic pressure. We aim to destigmatize mental health discussions and equip young people with the tools they need to maintain a healthy balance between their studies and personal lives.</p>
+                    <h2 data-i18n="prog_3_title">Health &amp; wellbeing</h2>
+                    <p data-i18n="prog_3_desc">We recognise that academic success and personal growth are closely connected to physical health, mental well-being, emotional resilience, and healthy daily habits.</p>
+                    <p data-i18n="prog_3_extra">Our wellbeing initiatives include expert-led webinars, mindfulness sessions, and resources on managing academic pressure.</p>
                 </div>
-                <div class="content-image">
-                    <!-- Reliable Image: Yoga/Mindfulness/Wellbeing -->
-                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80" alt="Wellbeing and mindfulness">
-                </div>
+                <div class="content-image"><img src="assets/images/health_wellbeing.avif" alt="Wellbeing and mindfulness"></div>
             </article>
 
-            <!-- Programme 4: Research Development -->
             <article class="content-block reverse">
-                <div class="content-image">
-                    <!-- Reliable Image: Research/Writing/Books -->
-                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80" alt="Research and academic writing">
-                </div>
+                <div class="content-image"><img src="assets/images/research_development.avif" alt="Research and academic writing"></div>
                 <div class="content-text">
                     <span class="section-kicker">04</span>
                     <h2 data-i18n="prog_4_title">Research development</h2>
                     <p data-i18n="prog_4_desc">AMYLI encourages young people to develop their research interests, strengthen academic writing skills, and participate in scientific and intellectual activities.</p>
-                    <p data-i18n="prog_4_extra">We offer workshops on research methodologies, academic integrity, and publishing. Participants have the opportunity to collaborate on projects, receive feedback on their work, and connect with established researchers, laying a strong foundation for future academic and professional pursuits.</p>
+                    <p data-i18n="prog_4_extra">We offer workshops on research methodologies, academic integrity, and publishing.</p>
+                </div>
+            </article>
+
+            <article class="content-block">
+                <div class="content-text">
+                    <span class="section-kicker">05</span>
+                    <h2 data-i18n="prog_5_title">Educational webinars and seminars</h2>
+                    <p data-i18n="prog_5_desc">AMYLI organises educational webinars and seminars designed to broaden perspectives, build practical knowledge, and connect young people with experts and thought leaders from various academic and professional fields.</p>
+                    <p data-i18n="prog_5_extra">Our webinars cover a wide range of topics, from study skills and research methods to career planning and personal development.</p>
+                </div>
+                <div class="content-image"><img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=1200&q=80" alt="Students attending an online educational webinar"></div>
+            </article>
+
+            <article class="content-block reverse">
+                <div class="content-image"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80" alt="Young leaders participating in a leadership training workshop"></div>
+                <div class="content-text">
+                    <span class="section-kicker">06</span>
+                    <h2 data-i18n="prog_6_title">Leadership and personal development training</h2>
+                    <p data-i18n="prog_6_desc">AMYLI offers leadership and personal development training that equips young people with the essential skills needed to lead teams, communicate effectively, and take initiative in academic, professional, and community settings.</p>
+                    <p data-i18n="prog_6_extra">Our training sessions focus on practical skills such as public speaking, conflict resolution, time management, and emotional intelligence.</p>
                 </div>
             </article>
 
@@ -138,7 +142,6 @@
     </section>
 </main>
 
-<!-- Footer (Same as index) -->
 <footer class="site-footer">
     <div class="container footer-main">
         <div class="footer-brand">
@@ -149,7 +152,7 @@
                     <small data-i18n="brand_subtitle">Academic Mentorship &amp; Youth Leadership Initiative</small>
                 </span>
             </a>
-            <p data-i18n="footer_desc">Educate. Connect. Grow. Empowering young people to turn their potential into meaningful progress.</p>
+            <p data-i18n="footer_desc">Educate. Grow. Connect. Empowering young people to turn their potential into meaningful progress.</p>
             <a class="footer-email" href="mailto:info.amyli26@gmail.com">info.amyli26@gmail.com</a>
         </div>
         <div class="footer-links">

@@ -4,16 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Explore | AMYLI</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self' https://api.emailjs.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="icon" type="image/png" href="assets/images/logo-removebg.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
 
-<!-- Header and navigation (Same as index) -->
 <header class="site-header" id="top">
     <div class="container nav-wrap">
         <a class="brand" href="index.html" aria-label="AMYLI home">
@@ -59,66 +62,53 @@
 </header>
 
 <main id="main">
-    <!-- Page Breadcrumb -->
     <div class="container page-nav">
         <a href="index.html" class="back-link">
             <span class="arrow">←</span> <span data-i18n="nav_home">Home</span> / <span class="current-page" data-i18n="nav_explore">Explore</span>
         </a>
     </div>
 
-    <!-- Page Hero -->
     <section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1600&q=80');">
         <div class="container page-hero-content">
-            <h1 data-i18n="explore_title">Resources & <em>Opportunities.</em></h1>
+            <h1 data-i18n="explore_title">Resources &amp; <em>Opportunities.</em></h1>
             <p data-i18n="explore_desc">Discover our digital platforms, learning resources, and how we are contributing to global goals.</p>
         </div>
     </section>
 
-    <!-- Detailed Explore List -->
     <section class="section">
         <div class="container">
-            
-            <!-- Resource 1 -->
+
             <article class="content-block">
                 <div class="content-text">
                     <h2 data-i18n="nav_exp_platform">Digital platform</h2>
                     <p data-i18n="platform_p1">AMYLI aims to develop a digital platform that makes mentorship, learning, research development and personal growth more accessible and coordinated.</p>
                     <p data-i18n="platform_p2">The proposed platform will bring together participant profiles, mentor matching, personalised development plans, educational resources, research support, and progress monitoring. This centralized hub will allow users to track their growth, connect with the right people, and access materials tailored to their specific needs, regardless of their geographical location.</p>
                 </div>
-                <div class="content-image">
-                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Digital Platform">
-                </div>
+                <div class="content-image"><img src="assets/images/digital_platform.avif" alt="Digital Platform"></div>
             </article>
 
-            <!-- Resource 2 -->
             <article class="content-block reverse">
-                <div class="content-image">
-                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80" alt="Learning Resources">
-                </div>
+                <div class="content-image"><img src="assets/images/learning_resources.avif" alt="Learning Resources"></div>
                 <div class="content-text">
                     <h2 data-i18n="nav_exp_stories">Learning resources</h2>
                     <p data-i18n="stories_desc">Explore the learning themes at the heart of AMYLI's work. This section will feature approved articles, stories, guides and educational resources as they become available.</p>
-                    <p data-i18n="stories_extra">We believe in open access to knowledge. Here, you will find a growing library of materials covering topics from study strategies to career readiness. Whether you are looking for a quick guide on writing a CV or a deep dive into research methodologies, our resources are designed to support self-paced learning and empower you to take charge of your development.</p>
+                    <p data-i18n="stories_extra">We believe in open access to knowledge. Here, you will find a growing library of materials covering topics from study strategies to career readiness.</p>
                 </div>
             </article>
 
-            <!-- Resource 3 -->
             <article class="content-block">
                 <div class="content-text">
                     <h2 data-i18n="nav_exp_impact">Global Goals Contribution</h2>
-                    <p data-i18n="sdg_desc">AMYLI's activities align with several United Nations Global Goals. We focus on SDG 4 (Quality Education), SDG 8 (Decent Work), SDG 10 (Reduced Inequalities), SDG 16 (Peace & Justice), SDG 17 (Partnerships), and SDG 3 (Good Health).</p>
-                    <p data-i18n="sdg_extra">By aligning our work with these global objectives, we ensure that our local actions contribute to a broader, sustainable impact. We measure our success not just by the number of participants, but by how effectively we are helping to build a more equitable and educated world, fostering a generation that is aware of its role in global society.</p>
+                    <p data-i18n="sdg_desc">AMYLI's activities align with several United Nations Global Goals. We focus on SDG 4 (Quality Education), SDG 8 (Decent Work), SDG 10 (Reduced Inequalities), SDG 16 (Peace &amp; Justice), SDG 17 (Partnerships), and SDG 3 (Good Health).</p>
+                    <p data-i18n="sdg_extra">By aligning our work with these global objectives, we ensure that our local actions contribute to a broader, sustainable impact.</p>
                 </div>
-                <div class="content-image">
-                    <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=800&q=80" alt="SDG Contribution">
-                </div>
+                <div class="content-image"><img src="assets/images/global_goals.avif" alt="SDG Contribution"></div>
             </article>
 
         </div>
     </section>
 </main>
 
-<!-- Footer (Same as index) -->
 <footer class="site-footer">
     <div class="container footer-main">
         <div class="footer-brand">
@@ -129,7 +119,7 @@
                     <small data-i18n="brand_subtitle">Academic Mentorship &amp; Youth Leadership Initiative</small>
                 </span>
             </a>
-            <p data-i18n="footer_desc">Educate. Connect. Grow. Empowering young people to turn their potential into meaningful progress.</p>
+            <p data-i18n="footer_desc">Educate. Grow. Connect. Empowering young people to turn their potential into meaningful progress.</p>
             <a class="footer-email" href="mailto:info.amyli26@gmail.com">info.amyli26@gmail.com</a>
         </div>
         <div class="footer-links">
