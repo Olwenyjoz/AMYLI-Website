@@ -298,6 +298,12 @@ const translations = {
         team_x: "X",
         label_competencies: "Competencies",
         label_experience: "Experience",
+        team_more_link: "Meet the Implementation Team →",
+        implementation_team_title: "Implementation Team",
+        implementation_executive_title: "Executive Team",
+        implementation_members_title: "Implementation members",
+        implementation_team_desc: "Meet the full AMYLI team, including the executive leads and implementation members.",
+        implementation_close: "Close",
 
         involved_kicker: "JOIN THE MISSION",
         involved_title: "There is a place for <em>everyone.</em>",
@@ -508,7 +514,7 @@ const translations = {
 
         team_kicker: "ЛЮДИ, СТОЯЩИЕ ЗА МИССИЕЙ",
         team_title: "Люди создают <em>миссию.</em>",
-        team_desc: "Познакомьтесь с людьми, которые помогают продвигать работу AMYLI.",
+        team_desc: "Познакомьтесь c людьми, которые помогают продвигать работу AMYLI.",
         team_note: "Публикуется только проверенная информация о команде.",
         team_view_profile: "Профиль",
         team_modal_close: "Закрыть профиль",
@@ -516,6 +522,12 @@ const translations = {
         team_x: "X",
         label_competencies: "Компетенции",
         label_experience: "Опыт",
+        team_more_link: "Познакомиться с командой реализации →",
+        implementation_team_title: "Команда реализации",
+        implementation_executive_title: "Исполнительная команда",
+        implementation_members_title: "Участники реализации",
+        implementation_team_desc: "Познакомьтесь со всей командой AMYLI, включая руководителей и участников реализации.",
+        implementation_close: "Закрыть",
 
         involved_kicker: "ПРИСОЕДИНЯЙТЕСЬ К МИССИИ",
         involved_title: "Здесь есть место <em>для каждого.</em>",
@@ -734,6 +746,12 @@ const translations = {
         team_x: "X",
         label_competencies: "Compétences",
         label_experience: "Expérience",
+        team_more_link: "Rencontrer l’équipe de mise en œuvre →",
+        implementation_team_title: "Équipe de mise en œuvre",
+        implementation_executive_title: "Équipe exécutive",
+        implementation_members_title: "Membres de mise en œuvre",
+        implementation_team_desc: "Rencontrez toute l’équipe AMYLI, y compris les responsables exécutifs et les membres de mise en œuvre.",
+        implementation_close: "Fermer",
 
         involved_kicker: "REJOINDRE LA MISSION",
         involved_title: "Il y a une place pour <em>chacun.</em>",
@@ -952,6 +970,12 @@ const translations = {
         team_x: "X",
         label_competencies: "Competencias",
         label_experience: "Experiencia",
+        team_more_link: "Conoce al equipo de implementación →",
+        implementation_team_title: "Equipo de implementación",
+        implementation_executive_title: "Equipo ejecutivo",
+        implementation_members_title: "Miembros de implementación",
+        implementation_team_desc: "Conoce a todo el equipo de AMYLI, incluidos los líderes ejecutivos y los miembros de implementación.",
+        implementation_close: "Cerrar",
 
         involved_kicker: "ÚNETE A LA MISIÓN",
         involved_title: "Hay un lugar para <em>todos.</em>",
@@ -1170,6 +1194,12 @@ const translations = {
         team_x: "X",
         label_competencies: "الكفاءات",
         label_experience: "الخبرة",
+        team_more_link: "تعرّف على فريق التنفيذ →",
+        implementation_team_title: "فريق التنفيذ",
+        implementation_executive_title: "الفريق التنفيذي",
+        implementation_members_title: "أعضاء التنفيذ",
+        implementation_team_desc: "تعرّف على فريق AMYLI الكامل، بما في ذلك القادة التنفيذيون وأعضاء التنفيذ.",
+        implementation_close: "إغلاق",
 
         involved_kicker: "انضم إلى الرسالة",
         involved_title: "هناك مكان <em>للجميع.</em>",
@@ -1317,6 +1347,7 @@ function applyLanguage(lang) {
 
     renderTeam(lang);
     closeProfileModal();
+    closeImplementationModal();
 }
 
 /* ==========================================================================
@@ -1326,6 +1357,7 @@ const teamMembers = [
     {
         name: "Mohammed Alpha Jalloh",
         photo: "assets/images/mohammed-alpha-jalloh.jpeg",
+        executive: true,
         linkedin: "https://www.linkedin.com/in/mohamed-alpha-jalloh-58b07a282/",
         x: "",
         xHandle: "",
@@ -1368,6 +1400,7 @@ const teamMembers = [
     {
         name: "Deborah N. Manga",
         photo: "assets/images/deborah-n-manga.jpg",
+        executive: true,
         linkedin: "https://tz.linkedin.com/in/deborahnin",
         linkedinHandle: "deborahnin",
         x: "",
@@ -1411,6 +1444,7 @@ const teamMembers = [
     {
         name: "Jibrin Muhammad Usman",
         photo: "assets/images/jibrin-muhammad-usman.jpeg",
+        executive: true,
         linkedin: "",
         x: "https://x.com/DrMuhammadTaura",
         xHandle: "@DrMuhammadTaura",
@@ -1540,6 +1574,7 @@ function initializeTeam() {
     const row = document.getElementById("teamRow");
     const prevBtn = document.getElementById("teamPrevBtn");
     const nextBtn = document.getElementById("teamNextBtn");
+    const moreBtn = document.getElementById("teamMoreBtn");
 
     if (!row) return;
 
@@ -1558,6 +1593,13 @@ function initializeTeam() {
 
         const updateButtons = () => {
             const maxScroll = row.scrollWidth - row.clientWidth;
+            const noOverflow = maxScroll <= 2;
+
+            row.classList.toggle("is-centered", noOverflow);
+            if (row.parentElement) {
+                row.parentElement.classList.toggle("is-centered", noOverflow);
+            }
+
             prevBtn.disabled = row.scrollLeft <= 2;
             nextBtn.disabled = row.scrollLeft >= maxScroll - 2;
         };
@@ -1566,15 +1608,28 @@ function initializeTeam() {
         window.addEventListener("resize", updateButtons);
         updateButtons();
     }
+
+    if (moreBtn) {
+        moreBtn.addEventListener("click", () => {
+            openImplementationModal(currentLanguage);
+        });
+    }
 }
 
-function renderTeam(lang) {
-    const row = document.getElementById("teamRow");
-    if (!row) return;
+/* ==========================================================================
+   IMPLEMENTATION TEAM MODAL
+   ========================================================================== */
+let activeImplementationOverlay = null;
 
+function openImplementationModal(lang) {
     const dict = translations[lang] || translations.en;
+    closeImplementationModal();
 
-    row.innerHTML = teamMembers.map((member, index) => {
+    const overlay = document.createElement("div");
+    overlay.className = "implementation-overlay";
+    overlay.setAttribute("role", "presentation");
+
+    const renderCard = (member, index) => {
         const role = member.shortRole[lang] || member.shortRole.en;
         return `
             <article class="team-card">
@@ -1589,7 +1644,110 @@ function renderTeam(lang) {
                 </div>
             </article>
         `;
-    }).join("");
+    };
+
+    const executiveCards = teamMembers
+        .map((member, index) => ({ member, index }))
+        .filter(({ member }) => member.executive)
+        .map(({ member, index }) => renderCard(member, index))
+        .join("");
+
+    const memberCards = teamMembers
+        .map((member, index) => ({ member, index }))
+        .filter(({ member }) => !member.executive)
+        .map(({ member, index }) => renderCard(member, index))
+        .join("");
+
+    overlay.innerHTML = `
+        <div class="implementation-dialog" role="dialog" aria-modal="true" aria-label="${escapeHTML(dict.implementation_team_title || "Implementation Team")}">
+            <div class="implementation-header">
+                <div>
+                    <h2>${escapeHTML(dict.implementation_team_title || "Implementation Team")}</h2>
+                    <p>${escapeHTML(dict.implementation_team_desc || "")}</p>
+                </div>
+                <button class="implementation-close" type="button" aria-label="${escapeHTML(dict.implementation_close || "Close")}">×</button>
+            </div>
+            <div class="implementation-body">
+                <section class="implementation-section">
+                    <h3 class="implementation-section-title">${escapeHTML(dict.implementation_executive_title || "Executive Team")}</h3>
+                    <div class="implementation-grid">${executiveCards}</div>
+                </section>
+                <section class="implementation-section">
+                    <h3 class="implementation-section-title">${escapeHTML(dict.implementation_members_title || "Implementation members")}</h3>
+                    <div class="implementation-grid">${memberCards}</div>
+                </section>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+    activeImplementationOverlay = overlay;
+
+    overlay.querySelectorAll("img.team-photo").forEach((img) => {
+        img.addEventListener("error", function () {
+            this.onerror = null;
+            this.src = "assets/images/amyli-logo.png";
+        }, { once: true });
+    });
+
+    overlay.querySelectorAll("[data-member-index]").forEach((el) => {
+        el.addEventListener("click", () => {
+            const index = Number(el.dataset.memberIndex);
+            // Keep the implementation modal open behind the profile modal,
+            // so closing the profile returns to the implementation screen.
+            openProfileModal(index, lang);
+        });
+    });
+
+    const closeBtn = overlay.querySelector(".implementation-close");
+    if (closeBtn) closeBtn.addEventListener("click", closeImplementationModal);
+
+    overlay.addEventListener("click", (event) => {
+        if (event.target === overlay) closeImplementationModal();
+    });
+
+    document.addEventListener("keydown", handleImplementationEscape);
+}
+function handleImplementationEscape(event) {
+    if (event.key !== "Escape") return;
+    // If a profile modal is on top, let its own handler close it first.
+    if (activeProfileOverlay) return;
+    closeImplementationModal();
+}
+
+function closeImplementationModal() {
+    if (activeImplementationOverlay) {
+        activeImplementationOverlay.remove();
+        activeImplementationOverlay = null;
+    }
+    document.removeEventListener("keydown", handleImplementationEscape);
+}
+
+function renderTeam(lang) {
+    const row = document.getElementById("teamRow");
+    if (!row) return;
+
+    const dict = translations[lang] || translations.en;
+
+    row.innerHTML = teamMembers
+        .map((member, index) => ({ member, index }))
+        .filter(({ member }) => member.executive)
+        .map(({ member, index }) => {
+            const role = member.shortRole[lang] || member.shortRole.en;
+            return `
+                <article class="team-card">
+                    <img class="team-photo" src="${escapeHTML(member.photo)}" alt="${escapeHTML(member.name)}" loading="lazy"
+                         data-member-index="${index}">
+                    <div class="team-card-content">
+                        <h3>${escapeHTML(member.name)}</h3>
+                        <p class="team-role">${escapeHTML(role)}</p>
+                        <button type="button" class="team-card-cta" data-member-index="${index}">
+                            ${escapeHTML(dict.team_view_profile || "View profile")}
+                        </button>
+                    </div>
+                </article>
+            `;
+        }).join("");
 
     row.querySelectorAll("img.team-photo").forEach((img) => {
         img.addEventListener("error", function () {

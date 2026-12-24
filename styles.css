@@ -327,6 +327,11 @@ em { color: var(--blue); font-style: normal; }
 .team-card-cta:hover { color: var(--blue); text-decoration: underline; }
 .team-note { margin: 20px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.7; }
 
+/* Team — Implementation link */
+.team-more-wrap { margin-top: 16px; display: flex; justify-content: center; }
+.team-more-btn { background: transparent; border: 0; border-bottom: 1px solid var(--blue); padding: 4px 0; color: var(--blue); font-size: .95rem; font-weight: 700; cursor: pointer; }
+.team-more-btn:hover { color: var(--navy); }
+
 /* ==========================================================================
    GET INVOLVED SECTION
    ========================================================================== */
@@ -360,6 +365,15 @@ em { color: var(--blue); font-style: normal; }
 .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; color: var(--navy); background: var(--surface); border: 1px solid var(--border); border-radius: 50%; font-size: .9rem; font-weight: 800; transition: color .2s ease, background .2s ease, transform .2s ease; }
 .social-links a:hover { color: #fff; background: var(--blue); border-color: var(--blue); transform: translateY(-2px); }
 
+/* Inline SVG icons inside social circles */
+.social-links a svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
 .contact-form { display: flex; align-items: stretch; flex-direction: column; gap: 0; width: 100%; min-width: 0; padding: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
 .contact-form h3 { margin: 0 0 8px; font-size: 1.35rem; letter-spacing: -.025em; }
 .contact-form > p:not(.form-status) { margin: 0 0 20px; color: var(--muted); font-size: .9rem; line-height: 1.7; }
@@ -392,6 +406,16 @@ em { color: var(--blue); font-style: normal; }
 .footer-social-links { gap: 8px; }
 .footer-social-links a { width: 32px; height: 32px; color: #fff; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.17); font-size: .8rem; }
 .footer-social-links a:hover { color: var(--navy); background: #fff; border-color: #fff; }
+
+/* Inline SVG icons inside footer social circles */
+.footer-social-links a svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
 .footer-links { display: flex; align-items: flex-start; flex-direction: column; gap: 10px; }
 .footer-links h3 { margin: 4px 0 7px; color: #fff; font-size: .93rem; letter-spacing: 0; }
 .footer-links a { display: inline-block; max-width: 100%; color: rgba(255,255,255,.72); font-size: .81rem; line-height: 1.6; transition: color .2s ease; }
@@ -423,6 +447,126 @@ em { color: var(--blue); font-style: normal; }
 .profile-dialog-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .profile-dialog-links a { display: inline-flex; align-items: center; padding: 7px 11px; border: 1px solid var(--border); border-radius: 999px; font-size: .8rem; font-weight: 700; color: var(--blue); background: transparent; }
 .profile-dialog-links a:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+/* ==========================================================================
+   IMPLEMENTATION TEAM MODAL
+   — flex-centered, scales to any number of members
+   — z-index below profile modal so profiles stack on top
+   ========================================================================== */
+.implementation-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2400;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(3, 15, 32, .78);
+    backdrop-filter: blur(5px);
+}
+
+.implementation-dialog {
+    position: relative;
+    width: min(1120px, 100%);
+    max-height: min(88vh, 900px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 28px 90px rgba(0, 0, 0, .32);
+}
+
+.implementation-header {
+    padding: 26px 30px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.implementation-header h2 {
+    margin: 0 0 6px;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+.implementation-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .92rem;
+    line-height: 1.7;
+    max-width: 720px;
+}
+
+.implementation-close {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--navy);
+    font-size: 1.4rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+}
+
+.implementation-close:hover {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+}
+
+.implementation-body {
+    padding: 24px 30px 30px;
+    overflow-y: auto;
+    flex: 1 1 auto;
+}
+
+/* Sections inside the Implementation modal */
+.implementation-section {
+    display: block;
+}
+
+.implementation-section + .implementation-section {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.implementation-section-title {
+    margin: 0 0 16px;
+    color: var(--blue);
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    line-height: 1.5;
+}
+
+/* Flex grid that centers any number of cards */
+.implementation-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.implementation-grid .team-card {
+    flex: 0 1 240px;
+    min-width: 200px;
+    max-width: 260px;
+    width: 100%;
+}
+
+.implementation-grid .team-photo {
+    aspect-ratio: 4 / 4.2;
+}
 
 /* ==========================================================================
    DARK MODE
@@ -458,27 +602,20 @@ body.dark-mode {
 .dark-mode .sdg-card:hover { background: rgba(255,255,255,.06); }
 
 /* Dark-mode tagline visibility fixes */
-.dark-mode .hero-image-label {
-    color: var(--text);
-    background: var(--surface);
-    border-color: var(--border);
-}
-.dark-mode .hero-image-label .label-dot {
-    background: var(--blue);
-}
-.dark-mode .about-logo span {
-    color: var(--text);
-}
-.dark-mode .team-card-cta {
-    color: var(--text);
-}
-.dark-mode .team-card-cta:hover {
-    color: #8fd4ff;
-}
-.dark-mode .profile-dialog-links a {
-    color: #8fd4ff;
-    border-color: var(--border);
-}
+.dark-mode .hero-image-label { color: var(--text); background: var(--surface); border-color: var(--border); }
+.dark-mode .hero-image-label .label-dot { background: var(--blue); }
+.dark-mode .about-logo span { color: var(--text); }
+.dark-mode .team-card-cta { color: var(--text); }
+.dark-mode .team-card-cta:hover { color: #8fd4ff; }
+.dark-mode .profile-dialog-links a { color: #8fd4ff; border-color: var(--border); }
+.dark-mode .team-more-btn { color: #8fd4ff; }
+.dark-mode .team-more-btn:hover { color: #fff; }
+.dark-mode .implementation-dialog { background: var(--surface); border-color: var(--border); }
+.dark-mode .implementation-header { border-bottom-color: var(--border); }
+.dark-mode .implementation-close { background: var(--surface); color: var(--text); border-color: var(--border); }
+.dark-mode .implementation-close:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+.dark-mode .implementation-section + .implementation-section { border-top-color: var(--border); }
+.dark-mode .implementation-section-title { color: #8fd4ff; }
 
 /* RTL Support for Arabic */
 [dir="rtl"] .hero-copy, [dir="rtl"] .about-content, [dir="rtl"] .contact-intro, [dir="rtl"] .section-heading { text-align: right; }
@@ -531,6 +668,7 @@ body.dark-mode {
     .content-block { grid-template-columns: 1fr; gap: 30px; text-align: center; }
     .content-block.reverse { direction: ltr; }
     .content-block .content-image { order: -1; }
+    .implementation-grid .team-card { flex: 0 1 220px; }
 }
 
 @media (max-width: 760px) {
@@ -599,6 +737,8 @@ body.dark-mode {
     .team-nav-btn { display: flex; width: 32px; height: 32px; top: 40%; }
     .team-nav-prev { left: -5px; }
     .team-nav-next { right: -5px; }
+    .team-more-wrap { margin-top: 12px; }
+    .team-more-btn { font-size: .85rem; }
     .contact-section { padding: 40px 0; }
     .contact-intro h2 { font-size: 1.8rem; }
     .contact-form { padding: 20px 16px; }
@@ -626,6 +766,14 @@ body.dark-mode {
     .profile-dialog-role { font-size: .85rem; margin-bottom: 13px; }
     .profile-dialog-bio { font-size: .85rem; }
     .profile-bio-list li { font-size: .85rem; }
+    .implementation-overlay { padding: 12px; }
+    .implementation-dialog { max-height: 92vh; border-radius: 16px; }
+    .implementation-header { padding: 18px 16px 14px; }
+    .implementation-body { padding: 16px; }
+    .implementation-section + .implementation-section { margin-top: 20px; padding-top: 18px; }
+    .implementation-grid { gap: 14px; }
+    .implementation-grid .team-card { flex: 0 1 200px; min-width: 0; }
+    .implementation-close { width: 36px; height: 36px; }
     .program-modal { padding: 30px 20px; }
     .program-modal h2 { font-size: 1.4rem; }
     .program-modal p { font-size: .9rem; }
@@ -648,6 +796,10 @@ body.dark-mode {
     .footer-main { grid-template-columns: 1fr 1fr; gap: 23px 12px; }
     .footer-brand { grid-column: 1 / -1; }
     .hero-image-twisted { width: 170px; height: 170px; }
+    .implementation-grid .team-card { flex: 0 1 160px; }
+    .implementation-grid .team-card h3 { font-size: .85rem; }
+    .implementation-grid .team-role { font-size: .7rem; }
+    .implementation-grid .team-card-cta { font-size: .75rem; }
 }
 
 :where(a, button, input, select, textarea):focus-visible { outline: 3px solid rgba(22,139,210,.6); outline-offset: 3px; }
@@ -763,3 +915,20 @@ body.dark-mode {
 }
 .dark-mode .faq-item summary { color: #e8eef7; }
 .dark-mode .faq-item p { color: #b0b8c4; }
+
+/* =========================================================
+   Team — center executive cards when they fit
+   ========================================================= */
+.team-row.is-centered {
+    justify-content: center;
+}
+
+.team-carousel-wrapper.is-centered .team-nav-btn {
+    display: none;
+}
+
+@media (max-width: 540px) {
+    .team-row.is-centered {
+        justify-content: center;
+    }
+}
